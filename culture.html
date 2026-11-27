@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusanTari — Budaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-p="culture">
+
+<section class="page-head">
+  <h1 data-i18n="h_culture">Budaya</h1>
+  <p data-i18n="s_culture">Budaya Tari Tradisional Indonesia.</p>
+</section>
+
+<!-- MAIN CONTENT WRAPPER -->
+<main class="culture-wrap">
+  <!-- HEADER BARU: EYEBROW, JUDUL SERIF, DAN INTRO -->
+  <header class="culture-header">
+    <div class="culture-header-left">
+      <div class="culture-eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span data-i18n="culture_eyebrow">BUDAYA TARI NUSANTARA</span>
+      </div>
+      <h2 class="culture-title" data-i18n="culture_title">Membaca kebudayaan melalui <span class="highlight-accent">gerak.</span></h2>
+    </div>
+  </header>
+
+  <!-- STAGE: DUA BAGIAN (.list dan .card) -->
+  <div class="stage" id="cultureStage">
+    <!-- 1. BAGIAN LIST (5 BARIS INTERAKTIF) -->
+    <div class="list" id="cultureList" role="tablist" aria-label="Daftar Bab Kajian Budaya">
+      <!-- 01. Sejarah -->
+      <button class="row on" data-id="1" type="button" role="tab" aria-selected="true" aria-controls="detailCard">
+        <div class="row-thumb">
+          <img src="images/budaya-sejarah.jpg" alt="Sejarah Perkembangan Tari Nusantara">
+        </div>
+        <div class="row-body">
+          <span class="row-num">01</span>
+          <h3 class="row-title">Sejarah Perkembangan Tari Nusantara</h3>
+          <p class="row-sub">Dari ritual masa pra-Hindu, kejayaan keraton, hingga era digital modern.</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <!-- 02. Fungsi -->
+      <button class="row" data-id="2" type="button" role="tab" aria-selected="false" aria-controls="detailCard">
+        <div class="row-thumb">
+          <img src="images/budaya-fungsi.jpg" alt="Fungsi dan Makna Tari">
+        </div>
+        <div class="row-body">
+          <span class="row-num">02</span>
+          <h3 class="row-title">Fungsi dan Makna Tari</h3>
+          <p class="row-sub">Mengapa manusia menari? Tari sakral, penyambutan, hiburan, hingga dramatari.</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <!-- 03. Filosofi -->
+      <button class="row" data-id="3" type="button" role="tab" aria-selected="false" aria-controls="detailCard">
+        <div class="row-thumb">
+          <img src="images/budaya-filosofi.jpg" alt="Filosofi dan Nilai Kehidupan">
+        </div>
+        <div class="row-body">
+          <span class="row-num">03</span>
+          <h3 class="row-title">Filosofi dan Nilai Kehidupan</h3>
+          <p class="row-sub">Keseimbangan alam, gotong royong, kesabaran, dan kepemimpinan dalam gerak.</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <!-- 04. Elemen -->
+      <button class="row" data-id="4" type="button" role="tab" aria-selected="false" aria-controls="detailCard">
+        <div class="row-thumb">
+          <img src="images/budaya-elemen.jpg" alt="Elemen Pendukung Budaya Tari">
+        </div>
+        <div class="row-body">
+          <span class="row-num">04</span>
+          <h3 class="row-title">Elemen Pendukung Budaya Tari</h3>
+          <p class="row-sub">Kostum, rias, musik pengiring, dan properti yang menghidupkan panggung.</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <!-- 05. Pelestarian -->
+      <button class="row" data-id="5" type="button" role="tab" aria-selected="false" aria-controls="detailCard">
+        <div class="row-thumb">
+          <img src="images/budaya-pelestarian.jpg" alt="Menjaga Tradisi Tanpa Membekukannya">
+        </div>
+        <div class="row-body">
+          <span class="row-num">05</span>
+          <h3 class="row-title">Menjaga Tradisi Tanpa Membekukannya</h3>
+          <p class="row-sub">Peran generasi muda dan teknologi dalam merawat warisan leluhur.</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <!-- 2. BAGIAN CARD (PANEL DETAIL) -->
+    <article class="card culture-detail-card" id="detailCard" role="tabpanel" aria-live="polite">
+      <div class="card-hero">
+        <img src="images/budaya-sejarah.jpg" alt="Sejarah Perkembangan Tari Nusantara" class="card-img" id="cardImg">
+        <div class="card-hero-overlay" aria-hidden="true"></div>
+        <span class="card-chip" id="cardChip">SEJARAH</span>
+        <span class="card-big-num" id="cardBigNum">01</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title" id="cardTitle">Sejarah Perkembangan Tari Nusantara</h3>
+        <p class="card-desc" id="cardDesc">Tari di Nusantara tumbuh bersama masyarakatnya. Berawal dari gerak ritual untuk memuja leluhur dan memohon kesuburan, tari berkembang mengikuti kerajaan, agama, dan zaman, lalu terus menemukan bentuk baru hingga hari ini.</p>
+        
+        <div class="card-points" id="cardPoints">
+          <!-- 3 Poin Kunci Diisi oleh JavaScript -->
+        </div>
+
+        <div class="card-footer">
+          <span class="card-counter" id="cardCounter">01 / 05</span>
+          <div class="card-nav-btns">
+            <button class="btn-culture-nav btn-prev" id="btnPrev" type="button" aria-label="Bab Sebelumnya">← Sebelumnya</button>
+            <button class="btn-culture-nav btn-next" id="btnNext" type="button" aria-label="Bab Selanjutnya">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+  /* Data 5 Poin Kajian Budaya Tari Nusantara (Bilingual ID / EN) */
+  const budaya = [
+    {
+      num: "01",
+      chip: "SEJARAH",
+      chipEn: "HISTORY",
+      judul: "Sejarah Perkembangan Tari Nusantara",
+      judulEn: "Historical Evolution of Nusantara Dance",
+      sub: "Dari ritual masa pra-Hindu, kejayaan keraton, hingga era digital modern.",
+      subEn: "From pre-Hindu rituals and royal courts to the modern digital era.",
+      img: "images/budaya-sejarah.jpg",
+      isi: "Tari di Nusantara tumbuh bersama masyarakatnya. Berawal dari gerak ritual untuk memuja leluhur dan memohon kesuburan, tari berkembang mengikuti kerajaan, agama, dan zaman, lalu terus menemukan bentuk baru hingga hari ini.",
+      isiEn: "Dance across Nusantara grew alongside its people. Originating from ritual dances to honor ancestors and pray for fertility, dance evolved with kingdoms, faiths, and epochs, continuously taking on new vibrant forms today.",
+      poin: [
+        { tag: "PRA-HINDU", text: "Tari sebagai ritual pemujaan leluhur dan kesuburan." },
+        { tag: "KERAJAAN", text: "Relief candi dan tradisi keraton mencatat dan membakukan gerak." },
+        { tag: "ERA DIGITAL", text: "Tari hidup di panggung, sanggar, dan layar." }
+      ],
+      poinEn: [
+        { tag: "PRE-HINDU ERA", text: "Dance as a sacred ritual honoring ancestors and fertility." },
+        { tag: "ROYAL KINGDOMS", text: "Temple reliefs and court traditions standardized and codified movements." },
+        { tag: "DIGITAL ERA", text: "Living dance thrives on global stages, studios, and digital screens." }
+      ]
+    },
+    {
+      num: "02",
+      chip: "FUNGSI & MAKNA",
+      chipEn: "FUNCTION & MEANING",
+      judul: "Fungsi dan Makna Tari",
+      judulEn: "Functions and Symbolic Meanings of Dance",
+      sub: "Mengapa manusia menari? Tari sakral, penyambutan, hiburan, hingga dramatari.",
+      subEn: "Why do we dance? Sacred rites, welcoming ceremonies, social joy, and dance-dramas.",
+      img: "images/budaya-fungsi.jpg",
+      isi: "Manusia menari untuk merayakan, memohon, dan bertutur. Di berbagai daerah Nusantara, tari mengemban fungsi sakral dalam upacara adat, sarana penyambutan tamu mulia, hiburan komunal, hingga dramatari pengisah epos peradaban.",
+      isiEn: "Humanity dances to celebrate, pray, and narrate. Across Nusantara, dance serves sacred purposes in rituals, honors noble guests with hospitality, unites communities in celebration, and conveys timeless epics.",
+      poin: [
+        { tag: "SAKRAL & RITUAL", text: "Mengiringi upacara adat agung yang terikat kesucian doa (misal: Bedhaya Ketawang)." },
+        { tag: "PENYAMBUTAN", text: "Ungkapan keramahtamahan, kehormatan, dan keterbukaan bagi para tamu adat." },
+        { tag: "HIBURAN RAKYAT", text: "Membangun persaudaraan sosial dan kegembiraan bersama (Jaipong, Yospan)." }
+      ],
+      poinEn: [
+        { tag: "SACRED & RITUAL", text: "Accompanying revered ceremonies steeped in sacred prayer (e.g. Bedhaya Ketawang)." },
+        { tag: "WELCOMING", text: "Expression of warmth, nobility, and open-hearted hospitality for honoured guests." },
+        { tag: "COMMUNAL CELEBRATION", text: "Fostering social solidarity and shared communal joy (Jaipong, Yospan)." }
+      ]
+    },
+    {
+      num: "03",
+      chip: "FILOSOFI & NILAI",
+      chipEn: "PHILOSOPHY & VALUES",
+      judul: "Filosofi dan Nilai Kehidupan",
+      judulEn: "Philosophy and Living Cultural Values",
+      sub: "Keseimbangan alam, gotong royong, kesabaran, dan kepemimpinan dalam gerak.",
+      subEn: "Cosmic harmony, mutual cooperation, inner patience, and leadership through dance.",
+      img: "images/budaya-filosofi.jpg",
+      isi: "Setiap liukan tubuh, hentakan kaki, dan arah pandang penari mengandung ajaran budi pekerti. Gerak tari mengajarkan manusia untuk selaras dengan semesta, merawat persatuan gotong royong, serta melatih kesabaran dan pengendalian diri.",
+      isiEn: "Every curve of the body, footstep, and gaze holds deep moral wisdom. Dance movements teach humanity to harmonize with the cosmos, cherish communal unity, and master emotional discipline and inner grace.",
+      poin: [
+        { tag: "KESEIMBANGAN ALAM", text: "Menghormati semesta dan meniru harmoni flora-fauna di lingkungan hidup." },
+        { tag: "GOTONG ROYONG", text: "Kekompakan gerak kolektif yang menuntut kepekaan batin terhadap sesama." },
+        { tag: "PENGENDALIAN DIRI", text: "Mengolah keheningan jiwa (rasa), keteguhan karakter, dan keanggunan budi." }
+      ],
+      poinEn: [
+        { tag: "COSMIC HARMONY", text: "Honoring nature and echoing the harmony of indigenous flora and fauna." },
+        { tag: "MUTUAL SOLIDARITY", text: "Collective sync requiring empathy, acute awareness, and respect for others." },
+        { tag: "SELF-MASTERY", text: "Cultivating inner stillness (rasa), moral steadfastness, and dignified grace." }
+      ]
+    },
+    {
+      num: "04",
+      chip: "ELEMEN SENI",
+      chipEn: "ARTISTIC ELEMENTS",
+      judul: "Elemen Pendukung Budaya Tari",
+      judulEn: "Supporting Elements of Dance Culture",
+      sub: "Kostum, rias, musik pengiring, dan properti yang menghidupkan panggung.",
+      subEn: "Costumes, makeup, musical ensembles, and stage props bringing performance to life.",
+      img: "images/budaya-elemen.jpg",
+      isi: "Sebuah karya tari utuh terwujud melalui kesatuan dinamis antara ragam gerak tubuh, gending musik tradisional, tata busana wastra bernilai filosofis, tata rias berkarakter, serta properti simbolik yang mempertegas pesan kultural di atas panggung.",
+      isiEn: "A complete dance performance is born through dynamic unity: evocative choreographies, indigenous musical gamelan/orchestras, woven textiles rich in symbolism, character makeup, and iconic stage props.",
+      poin: [
+        { tag: "WASTRA & KOSTUM", text: "Batik, songket, tenun, dan mahkota mempertegas status dan asal tradisi." },
+        { tag: "GENDING & IRAMA", text: "Gamelan, tifa, talempong, dan tepukan ritmis memandu tempo tari." },
+        { tag: "PROPERTI SIMBOLIK", text: "Keris, piring, busur, hingga kipas menghidupkan narasi dan kekuatan tari." }
+      ],
+      poinEn: [
+        { tag: "TEXTILES & ATTIRE", text: "Batik, songket, handwoven ikat, and crowns signifying noble status and provenance." },
+        { tag: "RHYTHM & ORCHESTRA", text: "Gamelan, tifa, talempong, and rhythmic body percussion steering choreographic tempo." },
+        { tag: "SYMBOLIC PROPS", text: "Keris daggers, plates, bows, and fans enlivening narrative depth and stage presence." }
+      ]
+    },
+    {
+      num: "05",
+      chip: "PELESTARIAN",
+      chipEn: "HERITAGE PRESERVATION",
+      judul: "Menjaga Tradisi Tanpa Membekukannya",
+      judulEn: "Preserving Tradition Without Freezing It",
+      sub: "Peran generasi muda dan teknologi dalam merawat warisan leluhur.",
+      subEn: "The vital role of youth communities and digital technology in cultural heritage.",
+      img: "images/budaya-pelestarian.jpg",
+      isi: "Melestarikan seni tari bukanlah membekukan pusaka di ruang hampa, melainkan menjaga denyutnya agar tetap relevan. Melalui pembelajaran otentik dari maestro, penciptaan tari kreasi baru, dan eksplorasi digital, tradisi terus bernapas dinamis.",
+      isiEn: "Preserving dance is not about freezing heritage in an ivory tower, but keeping its pulse vibrant and relevant. Through learning from living masters, creating contemporary adaptations, and digital documentation, tradition breathes freely.",
+      poin: [
+        { tag: "SUMBER RESMI", text: "Belajar langsung dari sanggar, seniman sepuh, dan komunitas adat penjaga tradisi." },
+        { tag: "DOKUMENTASI DIGITAL", text: "Arsip gerak, musik, dan kurasi ilmiah dapat diakses generasi baru." },
+        { tag: "RUANG KREATIVITAS", text: "Menghargai batasan sakral sembari membuka ruang bagi inovasi kontemporer." }
+      ],
+      poinEn: [
+        { tag: "LIVING MASTERS", text: "Studying directly from masters, studios, and indigenous culture bearers." },
+        { tag: "DIGITAL ARCHIVE", text: "Preserving movement, music, and scholarly curation accessible for future generations." },
+        { tag: "CREATIVE SPACE", text: "Respecting sacred boundaries while fostering fresh contemporary interpretations." }
+      ]
+    }
+  ];
+
+  let currentIdx = 0;
+  let isAnimating = false;
+
+  const stageEl    = document.getElementById('cultureStage');
+  const cardEl     = document.getElementById('detailCard');
+  const cardImg    = document.getElementById('cardImg');
+  const cardChip   = document.getElementById('cardChip');
+  const cardBigNum = document.getElementById('cardBigNum');
+  const cardTitle  = document.getElementById('cardTitle');
+  const cardDesc   = document.getElementById('cardDesc');
+  const cardPoints = document.getElementById('cardPoints');
+  const cardCount  = document.getElementById('cardCounter');
+  const btnPrev    = document.getElementById('btnPrev');
+  const btnNext    = document.getElementById('btnNext');
+  const rows       = document.querySelectorAll('.stage .row');
+
+  function getLang() {
+    return (typeof L !== 'undefined' ? L : (localStorage.getItem('lang') || 'id'));
+  }
+
+  /* Perbarui Teks Daftar Baris & Navigasi Saat Bahasa Berubah */
+  function updateCultureListTexts() {
+    const isEn = getLang() === 'en';
+    rows.forEach((row, idx) => {
+      const item = budaya[idx];
+      if (!item) return;
+      const titleEl = row.querySelector('.row-title');
+      const subEl   = row.querySelector('.row-sub');
+      if (titleEl) titleEl.textContent = isEn ? item.judulEn : item.judul;
+      if (subEl)   subEl.textContent   = isEn ? item.subEn   : item.sub;
+    });
+
+    if (btnPrev) btnPrev.textContent = isEn ? '← Previous' : '← Sebelumnya';
+    if (btnNext) btnNext.textContent = isEn ? 'Next →' : 'Selanjutnya →';
+  }
+
+  /* Fungsi Tampil Panel Detail & Sinkronisasi Baris Aktif */
+  function tampil(i) {
+    if (i < 0 || i >= budaya.length) return;
+    currentIdx = i;
+    const item = budaya[i];
+    const isEn = getLang() === 'en';
+
+    // Tambah kelas .fade untuk efek transisi halus 250ms
+    cardEl.classList.add('fade');
+
+    setTimeout(() => {
+      // 1. Perbarui Konten Panel Detail
+      cardImg.src = item.img;
+      cardImg.alt = isEn ? item.judulEn : item.judul;
+      cardChip.textContent = isEn ? item.chipEn : item.chip;
+      cardBigNum.textContent = item.num;
+      cardTitle.textContent = isEn ? item.judulEn : item.judul;
+      cardDesc.textContent = isEn ? item.isiEn : item.isi;
+      cardCount.textContent = `${item.num} / 05`;
+
+      // 2. Render 3 Poin Kunci (.pt)
+      const pointsData = isEn ? item.poinEn : item.poin;
+      cardPoints.innerHTML = pointsData.map(p => `
+        <div class="pt">
+          <span class="pt-tag"><i aria-hidden="true">◆</i> ${p.tag}</span>
+          <p class="pt-text">${p.text}</p>
+        </div>
+      `).join('');
+
+      // 3. Pindahkan Class .on pada Baris
+      rows.forEach((row, idx) => {
+        const isActive = (idx === i);
+        row.classList.toggle('on', isActive);
+        row.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      // 4. Penataan Posisi Mobile: Panel Muncul Tepat di Bawah Baris yang Diklik
+      syncMobilePlacement();
+
+      // Hapus kelas .fade setelah konten terisi
+      cardEl.classList.remove('fade');
+    }, 125);
+  }
+
+  /* Menyesuaikan Penempatan Panel di Mobile vs Desktop */
+  function syncMobilePlacement() {
+    if (window.innerWidth <= 900) {
+      const activeRow = rows[currentIdx];
+      if (activeRow && cardEl.previousElementSibling !== activeRow) {
+        activeRow.after(cardEl);
+      }
+    } else {
+      if (cardEl.parentElement !== stageEl || cardEl.previousElementSibling !== document.getElementById('cultureList')) {
+        stageEl.appendChild(cardEl);
+      }
+    }
+  }
+
+  /* Hook Publik agar Dipanggil Otomatis oleh applyLang() di main.js */
+  window.updateCultureLanguage = function() {
+    updateCultureListTexts();
+    tampil(currentIdx);
+  };
+
+  /* Event Listener Klik Tiap Baris */
+  rows.forEach((row, index) => {
+    row.addEventListener('click', () => {
+      tampil(index);
+      if (window.innerWidth <= 900) {
+        setTimeout(() => {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
+      }
+    });
+  });
+
+  /* Tombol Navigasi Sebelumnya & Selanjutnya */
+  btnPrev.addEventListener('click', () => {
+    const prevIdx = (currentIdx - 1 + budaya.length) % budaya.length;
+    tampil(prevIdx);
+  });
+
+  btnNext.addEventListener('click', () => {
+    const nextIdx = (currentIdx + 1) % budaya.length;
+    tampil(nextIdx);
+  });
+
+  /* Dukungan Keyboard: Panah Atas / Bawah / Kiri / Kanan */
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      const prevIdx = (currentIdx - 1 + budaya.length) % budaya.length;
+      tampil(prevIdx);
+    } else if (['ArrowDown', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      const nextIdx = (currentIdx + 1) % budaya.length;
+      tampil(nextIdx);
+    }
+  });
+
+  /* Pantau Perubahan Ukuran Layar */
+  window.addEventListener('resize', syncMobilePlacement);
+
+  // Inisialisasi Tampilan Awal (Item 0)
+  updateCultureListTexts();
+  tampil(0);
+</script>
+
+</body>
+</html>

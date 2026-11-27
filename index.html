@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusanTari — Arsip & Eksplorasi Tari Tradisional Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/peta-style.css">
+</head>
+<body data-p="home">
+
+<!-- AMBIENT GRAIN & CUSTOM CURSOR (AWWWARDS TOUCH) -->
+<div class="aww-noise" aria-hidden="true"></div>
+<div class="aww-cursor" id="awwCursor" aria-hidden="true"><span id="awwCursorText">EXPLORE</span></div>
+
+<!-- =========================================================
+     00. HERO SECTION — AWWWARDS EDITORIAL ARCHIVE
+     ========================================================= -->
+<section class="hero aww-hero">
+  <!-- Top Architectural Meta Bar -->
+  <div class="aww-hero-topbar">
+    <span class="aww-meta-item"><i class="aww-dot"></i> <span data-i18n="aww_meta_left">ARSIP DIGITAL BUDAYA NUSANTARA</span></span>
+    <span class="aww-meta-item aww-meta-coords">06°12′S 106°49′E — INDONESIA</span>
+    <span class="aww-meta-item" data-i18n="aww_meta_right">EDISI KURASI • SABANG SAMPAI MERAUKE</span>
+  </div>
+
+  <div class="aww-hero-grid">
+    <!-- Left Editorial Column -->
+    <div class="hero-text aww-hero-copy">
+      <div class="aww-eyebrow-wrap">
+        <span class="aww-badge-pill">✿ <span data-i18n="hero_eyebrow">Budaya Tari Tradisional</span></span>
+        <span class="aww-badge-sub">WBTB & UNESCO HERITAGE</span>
+      </div>
+
+      <h1 data-i18n="hero_h1">Jelajahi<br>Tarian Indonesia</h1>
+
+      <p class="aww-hero-lead" data-i18n="hero_p">
+        Selami kekayaan warisan Indonesia lewat tarian tradisionalnya. Temukan kisah, budaya, dan keindahan di balik setiap gerakan.
+      </p>
+
+      <div class="aww-hero-actions">
+        <a href="#section-peta" class="btn btn-gold aww-btn-magnetic" data-cursor="MAP">
+          <span data-i18n="hero_btn">Mulai dari Peta →</span>
+        </a>
+        <a href="#section-reviews" class="btn aww-btn-ghost" data-cursor="5 PAGES">
+          <span data-i18n="aww_btn_chapters">Lihat 5 Halaman Utama ↘</span>
+        </a>
+      </div>
+
+      <!-- Live Metrics Bar -->
+      <div class="aww-hero-metrics">
+        <div class="aww-metric">
+          <strong>27<span>+</span></strong>
+          <small data-i18n="aww_stat_1">Ensiklopedia Tari</small>
+        </div>
+        <div class="aww-metric-divider"></div>
+        <div class="aww-metric">
+          <strong>07</strong>
+          <small data-i18n="aww_stat_2">Wilayah Kepulauan</small>
+        </div>
+        <div class="aww-metric-divider"></div>
+        <div class="aww-metric">
+          <strong>05</strong>
+          <small data-i18n="aww_stat_3">Ruang Eksplorasi</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Visual Diptych Collage -->
+    <div class="aww-hero-visual">
+      <!-- Rotating Heritage Seal -->
+      <div class="aww-seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="sealCircle" d="M 60, 60 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
+          </defs>
+          <text>
+            <textPath href="#sealCircle">NUSANTARI • LIVING DANCE ARCHIVE • INDONESIA •</textPath>
+          </text>
+        </svg>
+        <span class="aww-seal-center">✿</span>
+      </div>
+
+      <!-- Main Featured Visual Card -->
+      <a href="detail.html?id=kecak" class="aww-visual-main" data-cursor="KECAK">
+        <img src="images/kecak.jpg" alt="Tari Kecak Bali">
+        <div class="aww-visual-overlay">
+          <span class="aww-visual-tag">01 / BALI & NUSA TENGGARA</span>
+          <div class="aww-visual-title">
+            <h3>Tari Kecak</h3>
+            <p data-i18n="aww_kecak_sub">Ritual Sanghyang & Epik Ramayana</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Secondary Floating Visual Card -->
+      <a href="detail.html?id=saman" class="aww-visual-float" data-cursor="SAMAN">
+        <img src="images/saman.jpeg" alt="Tari Saman Aceh">
+        <div class="aww-visual-float-info">
+          <span class="aww-unesco-pill">UNESCO ICH 2011</span>
+          <h4>Tari Saman — Aceh</h4>
+          <p data-i18n="aww_saman_sub">Harmoni Tepuk & Syair Gayo</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Quick Chapter Bar -->
+  <div class="aww-hero-bottom">
+    <span class="aww-scroll-hint">
+      <i class="aww-mouse"></i>
+      <span data-i18n="aww_scroll_text">GULIR UNTUK EKSPLORASI</span>
+    </span>
+    <ol class="aww-chapter-bar">
+      <li><a href="#section-peta"><small>00</small><span data-i18n="aww_ch_map">Peta Nusantara</span></a></li>
+      <li><a href="#preview-dances"><small>01</small><span data-i18n="nav_dances">Tari</span></a></li>
+      <li><a href="#preview-culture"><small>02</small><span data-i18n="nav_culture">Budaya</span></a></li>
+      <li><a href="#preview-blog"><small>03</small><span data-i18n="nav_blog">Blog</span></a></li>
+      <li><a href="#preview-quiz"><small>04</small><span data-i18n="nav_quiz">Kuis</span></a></li>
+      <li><a href="#preview-about"><small>05</small><span data-i18n="nav_about">Tentang</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =========================================================
+     KINETIC MARQUEE RIBBON
+     ========================================================= -->
+<div class="aww-marquee" aria-hidden="true">
+  <div class="aww-marquee-track">
+    <span>TARI SAMAN <em>Aceh</em></span><b>✦</b>
+    <span>TARI PIRING <em>Sumatera Barat</em></span><b>✦</b>
+    <span>TARI JAIPONG <em>Jawa Barat</em></span><b>✦</b>
+    <span>TARI BEDHAYA <em>Yogyakarta</em></span><b>✦</b>
+    <span>TARI KECAK <em>Bali</em></span><b>✦</b>
+    <span>TARI LEGONG <em>Bali</em></span><b>✦</b>
+    <span>TARI ENGGANG <em>Kalimantan Timur</em></span><b>✦</b>
+    <span>TARI PAKARENA <em>Sulawesi Selatan</em></span><b>✦</b>
+    <span>TARI YOSPAN <em>Papua</em></span><b>✦</b>
+    <span>TARI SAMAN <em>Aceh</em></span><b>✦</b>
+    <span>TARI PIRING <em>Sumatera Barat</em></span><b>✦</b>
+    <span>TARI JAIPONG <em>Jawa Barat</em></span><b>✦</b>
+    <span>TARI BEDHAYA <em>Yogyakarta</em></span><b>✦</b>
+    <span>TARI KECAK <em>Bali</em></span><b>✦</b>
+    <span>TARI LEGONG <em>Bali</em></span><b>✦</b>
+    <span>TARI ENGGANG <em>Kalimantan Timur</em></span><b>✦</b>
+    <span>TARI PAKARENA <em>Sulawesi Selatan</em></span><b>✦</b>
+    <span>TARI YOSPAN <em>Papua</em></span><b>✦</b>
+  </div>
+</div>
+
+<!-- =========================================================
+     01. SECTION PETA INTERAKTIF — CARTOGRAPHY OF MOTION
+     ========================================================= -->
+<section class="aww-map-section" id="section-peta">
+  <div class="aww-container">
+    <div class="aww-section-header aww-reveal">
+      <div class="aww-section-index">
+        <span class="aww-idx-num">00 / INTERACTIVE ATLAS</span>
+        <span class="aww-idx-line"></span>
+      </div>
+      <div class="aww-section-heading-grid">
+        <div>
+          <p class="eyebrow dark" data-i18n="reg_eyebrow">Nusantara Penuh Tari</p>
+          <h2 class="aww-display-h2" data-i18n="reg_h2">Temukan Tarian dari Seluruh Indonesia</h2>
+        </div>
+        <div class="aww-section-sub">
+          <p data-i18n="reg_p">Klik provinsi pada peta untuk langsung melihat tarian dari wilayah tersebut, atau arahkan kursor untuk mengintip tarian khas tiap kepulauan.</p>
+          <a href="dances.html" class="btn btn-outline aww-btn-pill" data-i18n="learn_more">Buka Peta Lengkap →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wadah Peta dengan Bingkai Eksibisi Modern -->
+    <div class="aww-map-stage aww-reveal">
+      <div class="aww-map-frame-top">
+        <span class="aww-frame-label"><i>●</i> <span data-i18n="aww_map_live">PETA INTERAKTIF 38 PROVINSI & 7 KEPULAUAN</span></span>
+        <span class="aww-frame-hint" data-i18n="aww_map_hint">Klik wilayah untuk membuka katalog tari daerah</span>
+      </div>
+
+      <!-- Wadah Peta Besar (Diisi otomatis oleh initMap di main.js) -->
+      <div class="map-wrap" id="mapBox" data-cursor="KLIK"></div>
+
+      <!-- Live Island Spotlight Bar (Terhubung dengan Hover/Interaksi Peta) -->
+      <div class="aww-map-spotlight" id="mapSpotlight">
+        <div class="aww-spotlight-meta">
+          <span class="aww-spotlight-eyebrow" data-i18n="aww_spot_label">SOROTAN WILAYAH</span>
+          <h3 id="spotRegionName">Nusantara (7 Kepulauan)</h3>
+          <p id="spotRegionDesc">Arahkan kursor pada pulau di peta atau tombol legenda di atas untuk melihat cuplikan tarian dari wilayah tersebut.</p>
+        </div>
+        <div class="aww-spotlight-dances" id="spotDanceList">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+        <div class="aww-spotlight-action">
+          <a href="dances.html" id="spotActionLink" class="btn btn-gold">
+            <span data-i18n="aww_spot_btn">Eksplorasi Wilayah →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     02. REVIEW & CUPLIKAN KE-5 MAIN PAGE LAINNYA (AWWWARDS SHOWCASE)
+     ========================================================= -->
+<section class="aww-reviews-section" id="section-reviews">
+  <div class="aww-container">
+    
+    <!-- Header Section Review 5 Halaman -->
+    <div class="aww-section-header aww-reveal">
+      <div class="aww-section-index">
+        <span class="aww-idx-num">01 — 05 / CURATED CHAPTERS</span>
+        <span class="aww-idx-line"></span>
+      </div>
+      <div class="aww-section-heading-grid">
+        <div>
+          <p class="eyebrow dark" data-i18n="feat_eyebrow">Yang Bisa Kamu Lakukan</p>
+          <h2 class="aww-display-h2" data-i18n="aww_rev_h2">Cuplikan 5 Ruang Utama NusanTari</h2>
+        </div>
+        <div class="aww-section-sub">
+          <p data-i18n="aww_rev_lead">Setiap halaman dirancang sebagai pengalaman mendalam—mulai dari katalog ensiklopedia tari, esai budaya, jurnal berita, tantangan kuis interaktif, hingga profil kurasi kami.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE REVIEW 01: TARI (dances.html)
+         ===================================================== -->
+    <article class="aww-chapter-card aww-chapter-featured aww-reveal" id="preview-dances">
+      <div class="aww-chapter-head">
+        <div class="aww-chapter-badge">
+          <span class="aww-ch-num">01</span>
+          <span class="aww-ch-type" data-i18n="aww_p1_tag">HALAMAN KATALOG TARI • DANCES.HTML</span>
+        </div>
+        <a href="dances.html" class="aww-ch-goto" data-cursor="OPEN">
+          <span data-i18n="aww_p1_cta">Buka Halaman Tari</span> <i>↗</i>
+        </a>
+      </div>
+
+      <div class="aww-chapter-body aww-chapter-split">
+        <div class="aww-chapter-info">
+          <h3 data-i18n="aww_p1_title">Ensiklopedia 27+ Tarian Tradisional, Busana & Musik Pengiring</h3>
+          <p data-i18n="aww_p1_desc">
+            Di halaman <strong>Tari</strong>, Anda dapat memfilter tarian berdasarkan 7 kepulauan utama. Setiap tarian dilengkapi halaman detail mendalam yang membedah <em>Sejarah & Latar Belakang</em>, anatomi <em>Kostum (Kepala, Baju, Bawahan)</em>, instrumen <em>Musik Pengiring</em>, hingga slot video pertunjukan dan rujukan resmi.
+          </p>
+          <ul class="aww-feature-pills">
+            <li data-i18n="aww_p1_pill1">✦ Filter 7 Wilayah Kepulauan</li>
+            <li data-i18n="aww_p1_pill2">✦ Bedah Kostum 3 Bagian</li>
+            <li data-i18n="aww_p1_pill3">✦ Audio, Video & Referensi</li>
+          </ul>
+          <div class="aww-chapter-actions">
+            <a href="dances.html" class="btn btn-gold" data-i18n="aww_p1_btn">Jelajahi Semua Tarian →</a>
+          </div>
+        </div>
+
+        <!-- Mini Showcase 4 Tarian Ikonik -->
+        <div class="aww-dance-mini-grid">
+          <a href="detail.html?id=piring" class="aww-mini-dance" data-cursor="DETAIL">
+            <img src="images/piring.jpg" alt="Tari Piring" loading="lazy">
+            <div class="aww-mini-dance-cap">
+              <span>Sumatera Barat</span>
+              <h4>Tari Piring</h4>
+              <small data-i18n="aww_d_piring">Suntiang Emas & Talempong</small>
+            </div>
+          </a>
+          <a href="detail.html?id=bedhaya" class="aww-mini-dance" data-cursor="DETAIL">
+            <img src="images/bedhaya.jpg" alt="Tari Bedhaya" loading="lazy">
+            <div class="aww-mini-dance-cap">
+              <span>Yogyakarta / Surakarta</span>
+              <h4>Tari Bedhaya</h4>
+              <small data-i18n="aww_d_bedhaya">Pusaka Sakral Keraton Jawa</small>
+            </div>
+          </a>
+          <a href="detail.html?id=enggang" class="aww-mini-dance" data-cursor="DETAIL">
+            <img src="images/enggang.jpg" alt="Tari Enggang" loading="lazy">
+            <div class="aww-mini-dance-cap">
+              <span>Kalimantan Timur</span>
+              <h4>Tari Enggang</h4>
+              <small data-i18n="aww_d_enggang">Bulu Tingang & Kecapi Sape</small>
+            </div>
+          </a>
+          <a href="detail.html?id=yospan" class="aww-mini-dance" data-cursor="DETAIL">
+            <img src="images/yospan.jpg" alt="Tari Yospan" loading="lazy">
+            <div class="aww-mini-dance-cap">
+              <span>Papua</span>
+              <h4>Tari Yospan</h4>
+              <small data-i18n="aww_d_yospan">Irama Tifa & Persahabatan</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- =====================================================
+         PAGE REVIEW 02 & 03: BUDAYA (culture.html) & BLOG (blog.html)
+         ===================================================== -->
+    <div class="aww-bento-row">
+      
+      <!-- 02. BUDAYA (culture.html) -->
+      <article class="aww-chapter-card aww-reveal" id="preview-culture">
+        <div class="aww-chapter-head">
+          <div class="aww-chapter-badge">
+            <span class="aww-ch-num">02</span>
+            <span class="aww-ch-type" data-i18n="aww_p2_tag">HALAMAN ESAI BUDAYA • CULTURE.HTML</span>
+          </div>
+          <a href="culture.html" class="aww-ch-goto" data-cursor="OPEN">
+            <span data-i18n="aww_p2_cta">Buka Budaya</span> <i>↗</i>
+          </a>
+        </div>
+
+        <div class="aww-chapter-body">
+          <div class="aww-culture-banner">
+            <img src="images/budaya-filosofi.jpg" alt="Filosofi Budaya Tari" loading="lazy">
+            <div class="aww-culture-banner-overlay">
+              <span data-i18n="aww_p2_quote">“Tari adalah bahasa budaya yang menyimpan ingatan kolektif Nusantara.”</span>
+            </div>
+          </div>
+
+          <h3 data-i18n="aww_p2_title">5 Bab Kajian Sejarah, Fungsi Ritual & Filosofi Gerak</h3>
+          <p data-i18n="aww_p2_desc">
+            Halaman <strong>Budaya</strong> mengupas konteks antropologis di balik seni tari melalui 5 modul bacaan interaktif lengkap dengan tabel komparasi fungsi dan makna properti:
+          </p>
+
+          <!-- 5 Bab Preview List -->
+          <div class="aww-culture-list">
+            <a href="culture.html" class="aww-culture-item">
+              <b>01</b>
+              <div>
+                <strong data-i18n="aww_c_item1_t">Sejarah Lintas Zaman</strong>
+                <small data-i18n="aww_c_item1_s">Era Pra-Hindu, Keraton Hindu-Buddha, Islam, hingga Digital</small>
+              </div>
+              <span>→</span>
+            </a>
+            <a href="culture.html" class="aww-culture-item">
+              <b>02</b>
+              <div>
+                <strong data-i18n="aww_c_item2_t">Fungsi & Sakralitas Tari</strong>
+                <small data-i18n="aww_c_item2_s">Tari Ritual (Bedhaya), Penyambutan, Hiburan & Dramatari</small>
+              </div>
+              <span>→</span>
+            </a>
+            <a href="culture.html" class="aww-culture-item">
+              <b>03</b>
+              <div>
+                <strong data-i18n="aww_c_item3_t">Filosofi, Elemen & Pelestarian</strong>
+                <small data-i18n="aww_c_item3_s">Keseimbangan alam, busana, properti keris/piring & etika tradisi</small>
+              </div>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="aww-chapter-actions">
+            <a href="culture.html" class="btn btn-outline" data-i18n="aww_p2_btn">Baca 5 Kajian Budaya →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03. BLOG (blog.html) -->
+      <article class="aww-chapter-card aww-reveal" id="preview-blog">
+        <div class="aww-chapter-head">
+          <div class="aww-chapter-badge">
+            <span class="aww-ch-num">03</span>
+            <span class="aww-ch-type" data-i18n="aww_p3_tag">HALAMAN JURNAL & BERITA • BLOG.HTML</span>
+          </div>
+          <a href="blog.html" class="aww-ch-goto" data-cursor="OPEN">
+            <span data-i18n="aww_p3_cta">Buka Blog</span> <i>↗</i>
+          </a>
+        </div>
+
+        <div class="aww-chapter-body">
+          <h3 data-i18n="aww_p3_title">Jurnal Editorial: Prestasi Dunia, Festival & Generasi Muda</h3>
+          <p data-i18n="aww_p3_desc">
+            Halaman <strong>Blog</strong> menyajikan kurasi berita aktual seputar kiprah penari Indonesia di panggung internasional, kalender festival daerah, serta gerakan pelestarian oleh generasi muda. Dilengkapi fitur pencarian instan & filter 4 kategori.
+          </p>
+
+          <!-- Live Preview 3 Artikel dari BLOG_POSTS -->
+          <div class="aww-blog-preview-list" id="homeBlogPreview">
+            <!-- Diisi otomatis dari BLOG_POSTS di main.js dengan fallback statis -->
+          </div>
+
+          <div class="aww-chapter-actions">
+            <a href="blog.html" class="btn btn-outline" data-i18n="aww_p3_btn">Eksplorasi Semua Artikel Blog →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =====================================================
+         PAGE REVIEW 04 & 05: KUIS (quiz.html) & TENTANG (about.html)
+         ===================================================== -->
+    <div class="aww-bento-row">
+
+      <!-- 04. KUIS INTERAKTIF (quiz.html) -->
+      <article class="aww-chapter-card aww-chapter-dark aww-reveal" id="preview-quiz">
+        <div class="aww-chapter-head">
+          <div class="aww-chapter-badge">
+            <span class="aww-ch-num">04</span>
+            <span class="aww-ch-type" data-i18n="aww_p4_tag">HALAMAN KUIS INTERAKTIF • QUIZ.HTML</span>
+          </div>
+          <a href="quiz.html" class="aww-ch-goto" data-cursor="PLAY">
+            <span data-i18n="aww_p4_cta">Mainkan Kuis</span> <i>↗</i>
+          </a>
+        </div>
+
+        <div class="aww-chapter-body">
+          <h3 data-i18n="aww_p4_title">Uji Wawasanmu Lewat 10 Tantangan Kuis Budaya</h3>
+          <p data-i18n="aww_p4_desc">
+            Halaman <strong>Kuis</strong> menguji seberapa jauh Anda mengenal asal daerah, properti busana, musik pengiring, hingga fakta UNESCO lewat 10 soal interaktif berhadiah penjelasan instan di tiap jawaban. Coba 1 soal cuplikannya di bawah ini:
+          </p>
+
+          <!-- Mini Interactive Quiz Teaser -->
+          <div class="aww-mini-quiz" id="homeMiniQuiz">
+            <div class="aww-mq-top">
+              <span class="aww-mq-badge" data-i18n="aww_mq_label">CUPLIKAN SOAL #01 / 10</span>
+              <span class="aww-mq-pts">+10 PTS</span>
+            </div>
+            <p class="aww-mq-question" data-i18n="aww_mq_q">
+              Tarian tradisional dari Aceh yang ditetapkan UNESCO sebagai Warisan Budaya Takbenda pada 2011 dan ditarikan tanpa alat musik (mengandalkan tepukan tangan & dada) adalah...
+            </p>
+            <div class="aww-mq-options">
+              <button type="button" class="aww-mq-opt" data-correct="true">A. Tari Saman</button>
+              <button type="button" class="aww-mq-opt" data-correct="false">B. Tari Piring</button>
+              <button type="button" class="aww-mq-opt" data-correct="false">C. Tari Serampang Dua Belas</button>
+            </div>
+            <div class="aww-mq-feedback" id="homeMqFeedback" hidden></div>
+          </div>
+
+          <div class="aww-chapter-actions">
+            <a href="quiz.html" class="btn btn-gold" data-i18n="aww_p4_btn">Ikuti 10 Soal Lengkap di Halaman Kuis →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05. TENTANG NUSANTARI (about.html) -->
+      <article class="aww-chapter-card aww-reveal" id="preview-about">
+        <div class="aww-chapter-head">
+          <div class="aww-chapter-badge">
+            <span class="aww-ch-num">05</span>
+            <span class="aww-ch-type" data-i18n="aww_p5_tag">HALAMAN PROFIL & KURASI • ABOUT.HTML</span>
+          </div>
+          <a href="about.html" class="aww-ch-goto" data-cursor="ABOUT">
+            <span data-i18n="aww_p5_cta">Buka Tentang</span> <i>↗</i>
+          </a>
+        </div>
+
+        <div class="aww-chapter-body">
+          <h3 data-i18n="aww_p5_title">Visi Digital, Referensi Terverifikasi & Tim Pengembang</h3>
+          <p data-i18n="aww_p5_desc">
+            Di halaman <strong>Tentang</strong>, Anda dapat membaca latar belakang lahirnya NusanTari dari gagasan pendidik tari <strong>Fadhilah Aprilisa</strong> bersama tim mahasiswa Teknik Informatika Universitas Pamulang, lengkap dengan daftar rujukan resmi serta etika pelestarian budaya.
+          </p>
+
+          <!-- Vision Quote Box -->
+          <div class="aww-about-vision">
+            <span class="aww-vision-label" data-i18n="aww_p5_vlabel">VISI NUSANTARI</span>
+            <p data-i18n="aww_p5_vquote">“Menjadi jendela digital bagi generasi muda untuk mengenal, mempelajari, dan melestarikan kekayaan seni tari tradisional Indonesia.”</p>
+          </div>
+
+          <!-- Team & Sources Strip -->
+          <div class="aww-about-meta-grid">
+            <div class="aww-team-mini">
+              <div class="aww-avatars">
+                <span title="Fadhilah Aprilisa — Front-End & Content">FA</span>
+                <span title="Alfin Muhammad Rifa — UI/UX & Research">AR</span>
+                <span title="Fakhri Achmad Devi — Research & Graphic Design">FD</span>
+              </div>
+              <div>
+                <strong data-i18n="aww_p5_team_t">3 Kreator & Peneliti</strong>
+                <small>Teknik Informatika — UNPAM</small>
+              </div>
+            </div>
+            <div class="aww-sources-mini">
+              <span class="aww-src-pill">Kemendikbud WBTB</span>
+              <span class="aww-src-pill">UNESCO ICH</span>
+            </div>
+          </div>
+
+          <div class="aww-chapter-actions">
+            <a href="about.html" class="btn btn-outline" data-i18n="aww_p5_btn">Pelajari Visi, Sumber & Tim Kami →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =====================================================
+         QUICK 5-PAGE DIRECTORY INDEX STRIP (INTERACTIVE TABLE)
+         ===================================================== -->
+    <div class="aww-directory-strip aww-reveal">
+      <div class="aww-dir-head">
+        <span data-i18n="aww_dir_title">INDEKS NAVIGASI CEPAT — 5 HALAMAN UTAMA NUSANTARI</span>
+        <span data-i18n="aww_dir_sub">KLIK BARIS UNTUK LANGSUNG BERPINDAH HALAMAN</span>
+      </div>
+      <div class="aww-dir-list">
+        <a href="dances.html" class="aww-dir-row" data-cursor="TARI">
+          <span class="aww-dir-num">01</span>
+          <strong class="aww-dir-name" data-i18n="nav_dances">Tari</strong>
+          <span class="aww-dir-desc" data-i18n="f1p">Katalog 27+ tarian Nusantara dengan peta, sejarah, kostum & musik.</span>
+          <span class="aww-dir-tag">27+ DANCES</span>
+          <span class="aww-dir-arrow">→</span>
+        </a>
+        <a href="culture.html" class="aww-dir-row" data-cursor="BUDAYA">
+          <span class="aww-dir-num">02</span>
+          <strong class="aww-dir-name" data-i18n="nav_culture">Budaya</strong>
+          <span class="aww-dir-desc" data-i18n="c1p">5 esai mendalam sejarah perkembangan, fungsi ritual, filosofi & elemen tari.</span>
+          <span class="aww-dir-tag">5 ESSAYS</span>
+          <span class="aww-dir-arrow">→</span>
+        </a>
+        <a href="blog.html" class="aww-dir-row" data-cursor="BLOG">
+          <span class="aww-dir-num">03</span>
+          <strong class="aww-dir-name" data-i18n="nav_blog">Blog</strong>
+          <span class="aww-dir-desc" data-i18n="f6p">Jurnal berita prestasi internasional, festival daerah & komunitas muda.</span>
+          <span class="aww-dir-tag">EDITORIAL</span>
+          <span class="aww-dir-arrow">→</span>
+        </a>
+        <a href="quiz.html" class="aww-dir-row" data-cursor="KUIS">
+          <span class="aww-dir-num">04</span>
+          <strong class="aww-dir-name" data-i18n="nav_quiz">Kuis</strong>
+          <span class="aww-dir-desc" data-i18n="f7p">Uji pemahaman budaya lewat 10 pertanyaan interaktif beserta pembahasan.</span>
+          <span class="aww-dir-tag">10 QUESTIONS</span>
+          <span class="aww-dir-arrow">→</span>
+        </a>
+        <a href="about.html" class="aww-dir-row" data-cursor="TENTANG">
+          <span class="aww-dir-num">05</span>
+          <strong class="aww-dir-name" data-i18n="nav_about">Tentang</strong>
+          <span class="aww-dir-desc" data-i18n="a1p">Visi misi edukasi, latar belakang pencetus, sumber referensi & profil tim.</span>
+          <span class="aww-dir-tag">MANIFESTO</span>
+          <span class="aww-dir-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Strip Batik Tradisional Penutup Beranda -->
+<div class="batik-strip-hero"><div class="batik-track"></div></div>
+
+<script src="js/peta-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

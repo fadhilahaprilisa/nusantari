@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusanTari</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/peta-style.css"> <!-- TAMBAHAN CSS PETA -->
+</head>
+<body data-p="dances">
+<section class="page-head">
+  <h1 data-i18n="h_dances"></h1>
+  <p data-i18n="s_dances"></p>
+</section>
+<section class="block">
+  <!-- PETA INTERAKTIF DIPINDAHKAN KE SINI -->
+  <div class="map-wrap" id="mapBox" style="margin-bottom: 2rem; max-width: 800px; margin-inline: auto;"></div>
+  
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<!-- URUTAN SCRIPT HARUS BENAR -->
+<script src="js/peta-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

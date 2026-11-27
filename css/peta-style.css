@@ -1,0 +1,151 @@
+/* ==========================================================
+   PETA PROVINSI INDONESIA (Adaptasi untuk NusanTari)
+   ========================================================== */
+:root {
+  --sumatera: #7b2233;
+  --jawa: #caa06d;
+  --kalimantan: #5a1625;
+  --sulawesi: #b5835a;
+  --bali: #5c3a24;
+  --nusra: #5c3a24;
+  --maluku: #9b3042;
+  --papua: #8a5a3b;
+}
+
+.peta-container {
+  position: relative;
+  width: 100%;
+  background: var(--warm-white, #FFFDF9);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 164, 65, 0.35);
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 24px rgba(43, 18, 15, 0.06);
+}
+
+#peta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.provinsi {
+  stroke: var(--cream);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  cursor: url('../images/cursor-kipas.png') 0 0, pointer;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  outline: none;
+}
+
+/* Warna Provinsi (Menyesuaikan tema) */
+.w-sumatera   { fill: var(--sumatera); }
+.w-jawa       { fill: var(--jawa); }
+.w-kalimantan { fill: var(--kalimantan); }
+.w-sulawesi   { fill: var(--sulawesi); }
+.w-nusra      { fill: var(--nusra); }
+.w-maluku     { fill: var(--maluku); }
+.w-papua      { fill: var(--papua); }
+
+.provinsi:hover,
+.provinsi:focus-visible { 
+  filter: brightness(1.3); 
+  stroke: var(--gold); 
+  stroke-width: 2;
+}
+
+.provinsi.terpilih { 
+  stroke: var(--gold); 
+  stroke-width: 2.5; 
+  filter: brightness(1.2);
+}
+
+/* Efek redup saat pulau lain di-hover */
+.provinsi.redup { opacity: 0.2; }
+
+/* Tooltip Peta */
+.peta-tooltip {
+  position: absolute;
+  z-index: 10;
+  padding: 6px 12px;
+  background: var(--maroon);
+  color: var(--cream);
+  font-size: 0.8rem;
+  border-radius: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 85vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translate(-50%, -140%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: opacity 0.2s;
+}
+
+/* Legenda Peta */
+.peta-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.peta-legenda button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: var(--warm-white, #FFFDF9);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  cursor: url('../images/cursor-kipas.png') 0 0, pointer;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+.peta-legenda button:hover { background: var(--cream); transform: translateY(-1px); }
+.peta-legenda button.aktif { background: var(--gold); color: var(--maroon); font-weight: 600; }
+.peta-legenda i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--warna, var(--gold-d));
+  flex: none;
+}
+
+@media (max-width: 768px) {
+  .peta-container {
+    padding: 0.65rem 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .peta-legenda {
+    gap: 6px;
+  }
+  .peta-legenda button {
+    padding: 5px 11px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .peta-container {
+    padding: 0.5rem 0.25rem;
+    border-radius: 8px;
+  }
+  .peta-tooltip {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+  }
+  .peta-legenda button {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  .peta-legenda i {
+    width: 8px;
+    height: 8px;
+  }
+}

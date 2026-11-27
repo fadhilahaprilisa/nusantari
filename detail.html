@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusanTari — Detail Tarian</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/peta-style.css">
+</head>
+<body data-p="detail">
+
+<main class="detail-wrap">
+  <!-- 1. HERO SECTION (Full width) -->
+  <section class="detail-hero-section" id="detailHero">
+    <!-- Diisi otomatis oleh renderDetail() di main.js -->
+  </section>
+
+  <!-- 2. KARTU INFO 4 KOLOM (Menumpuk ±84px ke atas menimpa dasar hero) -->
+  <section class="detail-info-strip" id="detailInfoStrip" aria-label="Informasi Pokok Tarian">
+    <!-- Diisi otomatis oleh renderDetail() di main.js -->
+  </section>
+
+  <!-- 3. TATA LETAK 2 KOLOM (Daftar Isi Sticky + Konten 5 Section) -->
+  <div class="detail-layout">
+    <!-- SIDEBAR DAFTAR ISI (Sticky) -->
+    <aside class="detail-sidebar" id="detailSidebar">
+      <div class="sidebar-sticky-box">
+        <div class="sidebar-header">
+          <span class="sidebar-eyebrow">NAVIGASI TARI</span>
+          <h3 class="sidebar-title">Daftar Isi</h3>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Daftar Isi Tarian">
+          <!-- Diisi otomatis oleh renderDetail() -->
+        </nav>
+        <div class="sidebar-quote-box">
+          <p class="sidebar-quote-text">“Merawat gerak tradisi, menjaga peradaban Nusantara.”</p>
+          <a href="dances.html" class="sidebar-back-link">← Katalog Semua Tarian</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA: 5 SECTION BESAR -->
+    <div class="detail-content-area" id="detailContentArea">
+      <!-- 01 Gambaran Umum -->
+      <section class="detail-section-box" id="overview">
+        <!-- Diisi oleh renderDetail() -->
+      </section>
+
+      <!-- 02 Sejarah & Asal Usul -->
+      <section class="detail-section-box" id="sejarah">
+        <!-- Diisi oleh renderDetail() -->
+      </section>
+
+      <!-- 03 Kostum & Tata Busana -->
+      <section class="detail-section-box" id="kostum">
+        <!-- Diisi oleh renderDetail() -->
+      </section>
+
+      <!-- 04 Dokumentasi Video Pertunjukan -->
+      <section class="detail-section-box" id="media">
+        <!-- Diisi oleh renderDetail() -->
+      </section>
+
+      <!-- 05 Referensi & Kurasi Resmi -->
+      <section class="detail-section-box" id="sumber">
+        <!-- Diisi oleh renderDetail() -->
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusanTari — Detail Tarian</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style_test_a.css">
+<link rel="stylesheet" href="css/peta-style.css">
+</head>
+<body data-p="detail">
+
+<!-- Cultural Background Watermarks (Tradisi, Rumah Adat, Batik) -->
+<div class="cultural-bg-watermark" aria-hidden="true">
+  <svg class="watermark-house" viewBox="0 0 1200 420" preserveAspectRatio="none">
+    <path d="M40 400 L75 280 L140 230 L205 280 L240 400 Z M55 280 Q140 170 225 280 M140 170 L140 130 M110 130 Q140 90 170 130 Z" fill="currentColor"/>
+    <path d="M460 400 L490 220 L600 140 L710 220 L740 400 Z M470 220 Q600 100 730 220 M600 130 L600 70 M550 80 Q600 30 650 80 Z" fill="currentColor"/>
+    <path d="M960 400 L990 260 L1060 190 L1130 260 L1160 400 Z M970 260 Q1060 140 1150 260" fill="currentColor"/>
+  </svg>
+  <div class="watermark-batik-grid"></div>
+</div>
+
+<main class="detail-wrap">
+  <!-- Header Tari & Bingkai Gambar Utama -->
+  <section class="detail-hero detail-hero-modern" id="detailHero">
+    <!-- Diisi otomatis oleh renderDetail() di main.js -->
+  </section>
+
+  <!-- Tata Letak 2 Kolom: Sidebar Navigasi + Konten Utama -->
+  <div class="detail-layout">
+    <!-- 1. SIDEBAR NAVIGATION -->
+    <aside class="detail-sidebar" id="detailSidebar">
+      <div class="sidebar-sticky-box">
+        <div class="sidebar-header">
+          <span class="sidebar-badge" data-i18n="detail_sidebar_badge">✦ NAVIGASI TARI</span>
+          <h3 data-i18n="detail_sidebar_toc">Daftar Isi</h3>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Navigasi Halaman Detail">
+          <a href="#overview" class="sidebar-link active" data-section="overview">
+            <span class="sidebar-icon">📖</span>
+            <span class="sidebar-text" data-i18n="detail_nav_overview">Gambaran Umum</span>
+            <span class="sidebar-dot"></span>
+          </a>
+          <a href="#sejarah" class="sidebar-link" data-section="sejarah">
+            <span class="sidebar-icon">📜</span>
+            <span class="sidebar-text" data-i18n="detail_nav_history">Sejarah</span>
+            <span class="sidebar-dot"></span>
+          </a>
+          <a href="#kostum" class="sidebar-link" data-section="kostum">
+            <span class="sidebar-icon">👑</span>
+            <span class="sidebar-text" data-i18n="detail_nav_costume">Kostum</span>
+            <span class="sidebar-dot"></span>
+          </a>
+          <a href="#media" class="sidebar-link" data-section="media">
+            <span class="sidebar-icon">🎬</span>
+            <span class="sidebar-text" data-i18n="detail_nav_media">Media</span>
+            <span class="sidebar-dot"></span>
+          </a>
+          <a href="#sumber" class="sidebar-link" data-section="sumber">
+            <span class="sidebar-icon">📚</span>
+            <span class="sidebar-text" data-i18n="detail_nav_sources">Sumber</span>
+            <span class="sidebar-dot"></span>
+          </a>
+        </nav>
+        <div class="sidebar-cultural-box">
+          <div class="sidebar-flora-icon">❦</div>
+          <p class="sidebar-quote" data-i18n="detail_sidebar_quote">"Merawat gerak tradisi, menjaga peradaban Nusantara."</p>
+          <a href="dances.html" class="sidebar-back-btn" data-i18n="detail_sidebar_back">← Katalog Semua Tarian</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. KONTEN DETAIL UTAMA -->
+    <div class="detail-content-area">
+      <!-- SEKSI 1: GAMBARAN UMUM -->
+      <section class="detail-block detail-section-card" id="overview">
+        <div class="section-heading-wrap">
+          <span class="section-kicker" data-i18n="detail_kicker_overview">01 / RINGKASAN</span>
+          <h2 data-i18n="detail_overview_title">Gambaran Umum</h2>
+          <div class="cultural-heading-flourish" aria-hidden="true">
+            <span class="flourish-line"></span>
+            <span class="flourish-diamond">✦</span>
+            <span class="flourish-line"></span>
+          </div>
+        </div>
+        <p class="lead" id="dDesc"></p>
+        <div class="overview-meta-grid" id="overviewMetaGrid"></div>
+      </section>
+
+      <!-- SEKSI 2: SEJARAH -->
+      <section class="detail-block detail-section-card" id="sejarah">
+        <div class="section-heading-wrap">
+          <span class="section-kicker" data-i18n="detail_kicker_history">02 / LATAR BELAKANG</span>
+          <h2 data-i18n="detail_history_title">Sejarah & Asal Usul</h2>
+          <div class="cultural-heading-flourish" aria-hidden="true">
+            <span class="flourish-line"></span>
+            <span class="flourish-diamond">✦</span>
+            <span class="flourish-line"></span>
+          </div>
+        </div>
+        <div class="history-content-box">
+          <div class="history-house-silhouette" aria-hidden="true"></div>
+          <p class="lead" id="dHistory"></p>
+        </div>
+      </section>
+
+      <!-- SEKSI 3: KOSTUM & BUSANA -->
+      <section class="detail-block detail-section-card" id="kostum">
+        <div class="section-heading-wrap">
+          <span class="section-kicker" data-i18n="detail_kicker_costume">03 / ANATOMI BUSANA</span>
+          <h2 data-i18n="detail_costume_title">Informasi Kostum Tradisional</h2>
+          <div class="cultural-heading-flourish" aria-hidden="true">
+            <span class="flourish-line"></span>
+            <span class="flourish-diamond">✦</span>
+            <span class="flourish-line"></span>
+          </div>
+        </div>
+        <p class="section-sub-desc" data-i18n="detail_costume_desc">Busana tari Nusantara memiliki filosofi mendalam yang terbagi dalam tiga bagian utama:</p>
+        <div class="costume-grid-compact" id="costumeVisualGrid">
+          <!-- Diisi 3 kartu informasi warna coklat tua oleh renderDetail() -->
+        </div>
+      </section>
+
+      <!-- SEKSI 4: MEDIA & PERTUNJUKAN -->
+      <section class="detail-block detail-section-card" id="media">
+        <div class="section-heading-wrap">
+          <span class="section-kicker" data-i18n="detail_kicker_media">04 / VIDEO PERTUNJUKAN</span>
+          <h2 data-i18n="detail_media_title">Video & Rekaman Tari</h2>
+          <div class="cultural-heading-flourish" aria-hidden="true">
+            <span class="flourish-line"></span>
+            <span class="flourish-diamond">✦</span>
+            <span class="flourish-line"></span>
+          </div>
+        </div>
+        
+        <!-- Video Showcase: Tautan Video YouTube & Arsip Video -->
+        <div class="media-showcase-grid">
+          <div class="media-box-modern" id="ytMediaBox">
+            <div class="media-box-header">
+              <span class="media-badge">YOUTUBE</span>
+              <h3 data-i18n="detail_media_video_header">Video Pertunjukan Tari</h3>
+            </div>
+            <div class="slot-box-modern" id="youtubeSlot"></div>
+          </div>
+
+          <div class="media-box-modern" id="localVideoBox">
+            <div class="media-box-header">
+              <span class="media-badge">FILE VIDEO</span>
+              <h3 data-i18n="detail_video">Video Arsip</h3>
+            </div>
+            <div class="slot-box-modern" id="videoSlot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKSI 5: SUMBER -->
+      <section class="detail-block detail-section-card" id="sumber">
+        <div class="section-heading-wrap">
+          <span class="section-kicker" data-i18n="detail_kicker_sources">05 / VERIFIKASI & RUJUKAN</span>
+          <h2 data-i18n="detail_sources_title">Sumber & Catatan Kurasi</h2>
+          <div class="cultural-heading-flourish" aria-hidden="true">
+            <span class="flourish-line"></span>
+            <span class="flourish-diamond">✦</span>
+            <span class="flourish-line"></span>
+          </div>
+        </div>
+        <div class="sources-wrapper">
+          <p class="sources-intro" data-i18n="detail_sources_desc">Data tarian ini dikurasi berdasarkan arsip kebudayaan resmi, penetapan Warisan Budaya Takbenda (WBTb) Kemendikbudristek, dan dokumentasi komunitas pelestari seni tari Nusantara.</p>
+          <ul class="source-list-modern" id="dSources"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
