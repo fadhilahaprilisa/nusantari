@@ -2,6 +2,10 @@
 
 > *"Merawat gerak tradisi, menjaga peradaban Nusantara."*
 
+🌐 **Live Demo (GitHub Pages):** [https://fadhilahaprilisa.github.io/nusantari/](https://fadhilahaprilisa.github.io/nusantari/)
+
+---
+
 **NusanTari** adalah platform web interaktif dan ensiklopedia seni tari tradisional Indonesia dari 7 gugus kepulauan Nusantara (Sumatera, Jawa, Bali & Nusa Tenggara, Kalimantan, Sulawesi, Maluku, dan Papua). Dirancang dengan pendekatan *editorial design* yang elegan berbalut palet warna tradisi (*Heritage Dark Maroon & Antique Gold*), tipografi Playfair Display & Inter, serta detail kebudayaan autentik.
 
 ---
