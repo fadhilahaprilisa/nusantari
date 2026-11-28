@@ -107,6 +107,10 @@ const T = {
     aww_d_bedhaya:'Sacred Javanese Court Heirloom',
     aww_d_enggang:'Hornbill Feathers & Sape Lute',
     aww_d_yospan:'Tifa Rhythm & Friendship',
+    aww_d_prov_sumbar:'West Sumatra',
+    aww_d_prov_jogja:'Yogyakarta / Surakarta',
+    aww_d_prov_kaltim:'East Kalimantan',
+    aww_d_prov_papua:'Papua',
     aww_p2_tag:'02 / CULTURAL ESSAYS PAGE • CULTURE.HTML',
     aww_p2_cta:'Open Culture',
     aww_p2_quote:'“Dance is a cultural language that preserves the collective memory of the archipelago.”',
@@ -130,6 +134,9 @@ const T = {
     aww_p4_desc:'The <strong>Quiz</strong> page challenges how well you know regional origins, traditional costumes, musical instruments, and UNESCO facts across 10 scored questions with instant explanations. Try 1 sample question below:',
     aww_mq_label:'SAMPLE QUESTION #01 / 10',
     aww_mq_q:'Which traditional dance from Aceh was inscribed by UNESCO in 2011 and is performed without musical instruments, relying on rapid hand and chest clapping?',
+    aww_mq_opt_a:'A. Saman Dance',
+    aww_mq_opt_b:'B. Piring Dance',
+    aww_mq_opt_c:'C. Serampang Dua Belas Dance',
     aww_p4_btn:'Play Full 10-Question Quiz →',
     aww_p5_tag:'05 / MANIFESTO & TEAM • ABOUT.HTML',
     aww_p5_cta:'Open About',
@@ -336,6 +343,10 @@ const T = {
     aww_d_bedhaya:'Pusaka Sakral Keraton Jawa',
     aww_d_enggang:'Bulu Tingang & Kecapi Sape',
     aww_d_yospan:'Irama Tifa & Persahabatan',
+    aww_d_prov_sumbar:'Sumatera Barat',
+    aww_d_prov_jogja:'Yogyakarta / Surakarta',
+    aww_d_prov_kaltim:'Kalimantan Timur',
+    aww_d_prov_papua:'Papua',
     aww_p2_tag:'02 / HALAMAN ESAI BUDAYA • CULTURE.HTML',
     aww_p2_cta:'Buka Budaya',
     aww_p2_quote:'“Tari adalah bahasa budaya yang menyimpan ingatan kolektif Nusantara.”',
@@ -359,6 +370,9 @@ const T = {
     aww_p4_desc:'Halaman <strong>Kuis</strong> menguji seberapa jauh Anda mengenal asal daerah, properti busana, musik pengiring, hingga fakta UNESCO lewat 10 soal interaktif berhadiah penjelasan instan di tiap jawaban. Coba 1 soal cuplikannya di bawah ini:',
     aww_mq_label:'CUPLIKAN SOAL #01 / 10',
     aww_mq_q:'Tarian tradisional dari Aceh yang ditetapkan UNESCO sebagai Warisan Budaya Takbenda pada 2011 dan ditarikan tanpa alat musik (mengandalkan tepukan tangan & dada) adalah...',
+    aww_mq_opt_a:'A. Tari Saman',
+    aww_mq_opt_b:'B. Tari Piring',
+    aww_mq_opt_c:'C. Tari Serampang Dua Belas',
     aww_p4_btn:'Ikuti 10 Soal Lengkap di Halaman Kuis →',
     aww_p5_tag:'05 / HALAMAN PROFIL & KURASI • ABOUT.HTML',
     aww_p5_cta:'Buka Tentang',
@@ -619,7 +633,8 @@ function initMap() {
   Object.keys(data.wilayah).forEach((kunci) => {
     const kodeWilayah = kunci === 'bali' ? 'nusra' : kunci;
     const btn = document.createElement("button");
-    btn.innerHTML = `<i style="--warna: var(--${kunci})"></i> ${data.wilayah[kunci]}`;
+    const islandName = (L === 'en' && ISLANDS[kodeWilayah]?.nameEn) ? ISLANDS[kodeWilayah].nameEn : data.wilayah[kunci];
+    btn.innerHTML = `<i style="--warna: var(--${kunci})"></i> ${islandName}`;
     if (kodeWilayah === currentIsland) btn.classList.add('aktif');
     
     btn.addEventListener("mouseenter", () => {
@@ -773,8 +788,9 @@ function getYouTubeEmbedUrl(url) {
 /* Helper: Ekstraksi tag pill instrumen & karakter untuk Gambaran Umum */
 function getDancePills(dance) {
   const pills = [];
-  if (dance.music) {
-    const clean = dance.music.replace(/\band\b/gi, ',').replace(/\bdan\b/gi, ',').replace(/\./g, '');
+  const music = (L === 'en' && dance.musicEn) ? dance.musicEn : dance.music;
+  if (music) {
+    const clean = music.replace(/\band\b/gi, ',').replace(/\bdan\b/gi, ',').replace(/\./g, '');
     const parts = clean.split(',').map(s => s.trim()).filter(Boolean);
     parts.forEach(p => {
       const cap = p.charAt(0).toUpperCase() + p.slice(1);
@@ -782,9 +798,10 @@ function getDancePills(dance) {
     });
   }
   if (dance.id === 'pakarena') {
-    pills.push('Gerak lembut & mengalir');
-  } else if (dance.tagline) {
-    pills.push(dance.tagline);
+    pills.push(L === 'en' ? 'Gentle & flowing motion' : 'Gerak lembut & mengalir');
+  } else {
+    const tag = (L === 'en' && dance.taglineEn) ? dance.taglineEn : dance.tagline;
+    if (tag) pills.push(tag);
   }
   return pills;
 }
@@ -793,22 +810,23 @@ function getDancePills(dance) {
 function getDanceHistoryFacts(dance, origin) {
   if (dance.id === 'pakarena') {
     return [
-      { label: 'ASAL', val: 'Gowa, Sulawesi Selatan' },
-      { label: 'KEPERCAYAAN', val: 'Tari dari kayangan, pengajar tata krama' }
+      { label: L === 'en' ? 'ORIGIN' : 'ASAL', val: L === 'en' ? 'Gowa, South Sulawesi' : 'Gowa, Sulawesi Selatan' },
+      { label: L === 'en' ? 'SPIRITUAL BELIEF' : 'KEPERCAYAAN', val: L === 'en' ? 'Dance from heavens, teaching etiquette' : 'Tari dari kayangan, pengajar tata krama' }
     ];
   }
-  const hist = (dance.history || '').toLowerCase();
-  let label2 = 'FILOSOFI & MAKNA';
-  if (hist.includes('kayangan') || hist.includes('kepercayaan') || hist.includes('roh')) {
-    label2 = 'KEPERCAYAAN';
-  } else if (hist.includes('upacara') || hist.includes('ritual') || hist.includes('adat')) {
-    label2 = 'FUNGSI TRADISI';
-  } else if (hist.includes('pergaulan') || hist.includes('muda-mudi') || hist.includes('persahabatan')) {
-    label2 = 'KARAKTER';
+  const hist = ((dance.history || '') + ' ' + (dance.historyEn || '')).toLowerCase();
+  let label2 = L === 'en' ? 'PHILOSOPHY & MEANING' : 'FILOSOFI & MAKNA';
+  if (hist.includes('kayangan') || hist.includes('kepercayaan') || hist.includes('roh') || hist.includes('sacred') || hist.includes('goddess')) {
+    label2 = L === 'en' ? 'SPIRITUAL BELIEF' : 'KEPERCAYAAN';
+  } else if (hist.includes('upacara') || hist.includes('ritual') || hist.includes('adat') || hist.includes('ceremony')) {
+    label2 = L === 'en' ? 'TRADITIONAL FUNCTION' : 'FUNGSI TRADISI';
+  } else if (hist.includes('pergaulan') || hist.includes('muda-mudi') || hist.includes('persahabatan') || hist.includes('friendship') || hist.includes('social')) {
+    label2 = L === 'en' ? 'CHARACTER' : 'KARAKTER';
   }
+  const tagVal = (L === 'en' && dance.taglineEn) ? dance.taglineEn : dance.tagline;
   return [
-    { label: 'ASAL', val: origin },
-    { label: label2, val: dance.tagline || 'Kearifan tradisi Nusantara' }
+    { label: L === 'en' ? 'ORIGIN' : 'ASAL', val: origin },
+    { label: label2, val: tagVal || (L === 'en' ? 'Living wisdom of Nusantara' : 'Kearifan tradisi Nusantara') }
   ];
 }
 
@@ -848,21 +866,21 @@ function renderDetail() {
             <span class="hero-origin-text"><span class="hero-diamond">✦</span> ${origin}</span>
           </div>
           <div class="hero-title-group">
-            <span class="hero-title-prefix">Tari</span>
+            <span class="hero-title-prefix">${L === 'id' ? 'Tari' : 'Dance'}</span>
             <h1 class="hero-dance-title">${cleanName}</h1>
           </div>
           <p class="hero-dance-tagline">${tagline}</p>
           <div class="hero-tag-pills">
-            <span class="hero-pill-item"><span class="pill-diamond">✦</span> Warisan Budaya Takbenda</span>
-            <span class="hero-pill-item"><span class="pill-diamond">✦</span> Seni Tari Tradisional</span>
-            <span class="hero-pill-item"><span class="pill-diamond">✦</span> Dokumentasi Resmi</span>
+            <span class="hero-pill-item"><span class="pill-diamond">✦</span> ${t('detail_badge_wbtb')}</span>
+            <span class="hero-pill-item"><span class="pill-diamond">✦</span> ${t('detail_badge_traditional')}</span>
+            <span class="hero-pill-item"><span class="pill-diamond">✦</span> ${t('detail_badge_official')}</span>
           </div>
         </div>
         <div class="hero-visual-col">
           <div class="hero-arch-wrapper">
             <div class="hero-arch-card">
               <img src="${d.image || 'images/hero-beranda.jpg'}" alt="${d.name}" onerror="this.onerror=null;this.src='images/hero-beranda.jpg';">
-              <div class="hero-arch-chip">✦ DOKUMENTASI PUSAKA NUSANTARA ✦</div>
+              <div class="hero-arch-chip">${t('detail_seal')}</div>
             </div>
           </div>
         </div>
@@ -877,20 +895,20 @@ function renderDetail() {
     infoStripEl.innerHTML = `
       <div class="info-strip-container">
         <div class="info-strip-card">
-          <span class="info-strip-label">ASAL DAERAH</span>
+          <span class="info-strip-label">${t('detail_meta_origin')}</span>
           <h4 class="info-strip-value">${origin}</h4>
         </div>
         <div class="info-strip-card">
-          <span class="info-strip-label">GUGUS KEPULAUAN</span>
+          <span class="info-strip-label">${t('detail_meta_island')}</span>
           <h4 class="info-strip-value">${islandName}</h4>
         </div>
         <div class="info-strip-card">
-          <span class="info-strip-label">KATEGORI TRADISI</span>
-          <h4 class="info-strip-value">Seni Tari Klasik / Rakyat</h4>
+          <span class="info-strip-label">${t('detail_meta_cat')}</span>
+          <h4 class="info-strip-value">${t('detail_meta_cat_val')}</h4>
         </div>
         <div class="info-strip-card">
-          <span class="info-strip-label">KARAKTER & MAKNA</span>
-          <h4 class="info-strip-value">Kearifan Lokal Nusantara</h4>
+          <span class="info-strip-label">${t('detail_meta_meaning')}</span>
+          <h4 class="info-strip-value">${t('detail_meta_meaning_val')}</h4>
         </div>
       </div>
     `;
@@ -905,9 +923,9 @@ function renderDetail() {
         <div class="section-kicker-row">
           <span class="kicker-num">01</span>
           <span class="kicker-line"></span>
-          <span class="kicker-text">RINGKASAN</span>
+          <span class="kicker-text">${t('detail_kicker_overview')}</span>
         </div>
-        <h2 class="section-main-title">Gambaran Umum</h2>
+        <h2 class="section-main-title">${t('detail_overview_title')}</h2>
       </div>
       <p class="overview-lead-text">${desc}</p>
       <div class="overview-tags-row">
@@ -925,9 +943,9 @@ function renderDetail() {
         <div class="section-kicker-row">
           <span class="kicker-num">02</span>
           <span class="kicker-line"></span>
-          <span class="kicker-text">LATAR BELAKANG</span>
+          <span class="kicker-text">${t('detail_kicker_history')}</span>
         </div>
-        <h2 class="section-main-title">Sejarah & Asal Usul</h2>
+        <h2 class="section-main-title">${t('detail_history_title')}</h2>
       </div>
       <div class="history-quote-box">
         <span class="history-quote-symbol" aria-hidden="true">“</span>
@@ -957,30 +975,30 @@ function renderDetail() {
         <div class="section-kicker-row">
           <span class="kicker-num">03</span>
           <span class="kicker-line"></span>
-          <span class="kicker-text">ANATOMI BUSANA</span>
+          <span class="kicker-text">${t('detail_kicker_costume')}</span>
         </div>
-        <h2 class="section-main-title">Kostum & Tata Busana</h2>
+        <h2 class="section-main-title">${t('detail_costume_title')}</h2>
       </div>
-      <p class="costume-intro-text">Busana tari Nusantara memiliki filosofi mendalam yang terbagi dalam tiga bagian utama:</p>
+      <p class="costume-intro-text">${t('detail_costume_desc')}</p>
       <div class="costume-cards-grid">
         <article class="costume-item-card">
           <span class="costume-num-outline">01</span>
-          <span class="costume-card-eyebrow">KEPALA</span>
-          <h3 class="costume-card-title">Mahkota & Aksesori</h3>
+          <span class="costume-card-eyebrow">${L === 'en' ? 'HEAD' : 'KEPALA'}</span>
+          <h3 class="costume-card-title">${L === 'en' ? 'Headdress & Accessories' : 'Mahkota & Aksesori'}</h3>
           <div class="costume-divider-line"></div>
           <p class="costume-card-desc">${headText}</p>
         </article>
         <article class="costume-item-card">
           <span class="costume-num-outline">02</span>
-          <span class="costume-card-eyebrow">BAJU</span>
-          <h3 class="costume-card-title">Busana & Atasan</h3>
+          <span class="costume-card-eyebrow">${L === 'en' ? 'BODY' : 'BAJU'}</span>
+          <h3 class="costume-card-title">${L === 'en' ? 'Attire & Top' : 'Busana & Atasan'}</h3>
           <div class="costume-divider-line"></div>
           <p class="costume-card-desc">${bodyText}</p>
         </article>
         <article class="costume-item-card">
           <span class="costume-num-outline">03</span>
-          <span class="costume-card-eyebrow">BAWAHAN</span>
-          <h3 class="costume-card-title">Bawahan & Kain</h3>
+          <span class="costume-card-eyebrow">${L === 'en' ? 'LOWER' : 'BAWAHAN'}</span>
+          <h3 class="costume-card-title">${L === 'en' ? 'Lower Garment & Cloth' : 'Bawahan & Kain'}</h3>
           <div class="costume-divider-line"></div>
           <p class="costume-card-desc">${lowerText}</p>
         </article>
@@ -1002,12 +1020,12 @@ function renderDetail() {
             </div>
             <div class="yt-card-content">
               <span class="yt-chip">YOUTUBE</span>
-              <h3 class="yt-card-title">Tautan Video Pertunjukan Resmi</h3>
-              <p class="yt-card-desc">Saksikan rekaman gerak tari, tata busana, dan alunan musik tradisional resmi di YouTube.</p>
+              <h3 class="yt-card-title">${t('detail_yt_official_title')}</h3>
+              <p class="yt-card-desc">${t('detail_yt_official_desc')}</p>
             </div>
           </div>
           <a href="${d.youtube}" target="_blank" rel="noopener" class="yt-btn-pill">
-            <span>Buka Video di YouTube</span>
+            <span>${t('detail_btn_yt_watch')}</span>
             <span class="yt-btn-arrow">↗</span>
           </a>
         </div>
@@ -1019,10 +1037,10 @@ function renderDetail() {
       vidHtml = `
         <div class="media-video-wrapper">
           <div class="media-video-frame">
-            <span class="media-video-chip">FILE VIDEO</span>
+            <span class="media-video-chip">${L === 'en' ? 'VIDEO FILE' : 'FILE VIDEO'}</span>
             <video controls src="${d.video}" poster="${d.image || ''}" preload="metadata"></video>
           </div>
-          <div class="media-video-caption">Video Dokumentasi Budaya Berkualitas Tinggi</div>
+          <div class="media-video-caption">${t('detail_video_archive')}</div>
         </div>
       `;
     }
@@ -1032,9 +1050,9 @@ function renderDetail() {
         <div class="section-kicker-row">
           <span class="kicker-num">04</span>
           <span class="kicker-line"></span>
-          <span class="kicker-text">REKAMAN AUDIOVISUAL</span>
+          <span class="kicker-text">${t('detail_kicker_media')}</span>
         </div>
-        <h2 class="section-main-title">Dokumentasi Video Pertunjukan</h2>
+        <h2 class="section-main-title">${t('detail_media_title')}</h2>
       </div>
       ${ytHtml}
       ${vidHtml}
@@ -1050,11 +1068,11 @@ function renderDetail() {
         <div class="section-kicker-row">
           <span class="kicker-num">05</span>
           <span class="kicker-line"></span>
-          <span class="kicker-text">VERIFIKASI SUMBER</span>
+          <span class="kicker-text">${t('detail_kicker_sources')}</span>
         </div>
-        <h2 class="section-main-title">Referensi & Kurasi Resmi</h2>
+        <h2 class="section-main-title">${t('detail_sources_title')}</h2>
       </div>
-      <p class="sources-intro-text">Data tarian ini diverifikasi melalui arsip kebudayaan resmi Kemendikbudristek dan dokumentasi sanggar daerah.</p>
+      <p class="sources-intro-text">${t('detail_sources_desc')}</p>
       <div class="sources-list">
         ${d.sources.map(s => `
           <a href="${s.url}" target="_blank" rel="noopener" class="source-row-card">
@@ -1068,11 +1086,11 @@ function renderDetail() {
 
   // 8. KELOLA TAMPILAN SECTION & DAFTAR ISI DINAMIS
   const sectionsConfig = [
-    { id: 'overview', num: '01', label: 'Gambaran Umum', visible: !!desc },
-    { id: 'sejarah',  num: '02', label: 'Sejarah',       visible: !!hist },
-    { id: 'kostum',   num: '03', label: 'Kostum',        visible: hasCostume },
-    { id: 'media',    num: '04', label: 'Media',         visible: hasMedia },
-    { id: 'sumber',   num: '05', label: 'Sumber',        visible: hasSources }
+    { id: 'overview', num: '01', label: t('detail_nav_overview'), visible: !!desc },
+    { id: 'sejarah',  num: '02', label: t('detail_nav_history'),  visible: !!hist },
+    { id: 'kostum',   num: '03', label: t('detail_nav_costume'),  visible: hasCostume },
+    { id: 'media',    num: '04', label: t('detail_nav_media'),    visible: hasMedia },
+    { id: 'sumber',   num: '05', label: t('detail_nav_sources'),  visible: hasSources }
   ];
 
   sectionsConfig.forEach(s => {
@@ -1221,6 +1239,12 @@ function applyLang() {
   $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   $$('#menu a').forEach(a => a.classList.toggle('active', a.dataset.p === page));
   if (page === 'home') document.title = 'NusanTari';
+  else if (page === 'detail') {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id') || (typeof qs !== 'undefined' ? qs.get('id') : null);
+    const d = id ? getDance(id) : null;
+    document.title = d ? `NusanTari — ${d.name}` : `NusanTari — ${t('detail')}`;
+  }
   else document.title = `NusanTari — ${t('nav_' + page)}`;
   if (page === 'home') startHeroTyping();
   if (typeof window.updateCultureLanguage === 'function') {
@@ -1319,7 +1343,7 @@ function initHomeAwwwards() {
             <span class="aww-bm-cat">${catLabels[post.category] || post.category}</span>
             <span class="aww-bm-date">${post.date}</span>
           </div>
-          <h4>${post.title}</h4>
+          <h4>${(L === 'en' && post.titleEn) ? post.titleEn : post.title}</h4>
         </div>
         <span class="aww-bm-arrow">↗</span>
       </a>
@@ -1401,11 +1425,14 @@ function initHomeAwwwards() {
 
 /* ---------- EVENT ---------- */
 document.addEventListener('click', e => {
-  const l = e.target.dataset.l;
-  if (l) {
-    L = l;
-    localStorage.setItem('lang', L);
-    renderAll();
+  const btn = e.target.closest('[data-l]');
+  if (btn) {
+    const l = btn.dataset.l;
+    if (l) {
+      L = l;
+      localStorage.setItem('lang', L);
+      renderAll();
+    }
   }
 });
 
@@ -1471,7 +1498,7 @@ function renderBlog() {
   const drawList = () => {
     const filteredPosts = BLOG_POSTS.filter(post => {
       const matchCat = currentCategory === 'all' || post.category === currentCategory;
-      const hay = (post.title + post.excerpt + post.source + post.date).toLowerCase();
+      const hay = (post.title + (post.titleEn || '') + post.excerpt + (post.excerptEn || '') + post.source + post.date).toLowerCase();
       const matchQuery = !blogQuery || hay.includes(blogQuery);
       return matchCat && matchQuery;
     });
@@ -1483,6 +1510,8 @@ function renderBlog() {
 
     listEl.innerHTML = filteredPosts.map((post, index) => {
       const catLabel = categories.find(c => c.id === post.category)?.label || post.category;
+      const title = (L === 'en' && post.titleEn) ? post.titleEn : post.title;
+      const excerpt = (L === 'en' && post.excerptEn) ? post.excerptEn : post.excerpt;
       return `
         <article class="blog-item">
           <div class="blog-number">${String(index + 1).padStart(2, '0')}</div>
@@ -1491,8 +1520,8 @@ function renderBlog() {
             <span class="blog-date">${post.date}</span>
           </div>
           <div class="blog-content">
-            <h2>${post.title}</h2>
-            <p>${post.excerpt}</p>
+            <h2>${title}</h2>
+            <p>${excerpt}</p>
           </div>
           <a href="${post.link}" target="_blank" rel="noopener" class="blog-link">${L === 'id' ? 'Baca Selengkapnya' : 'Read More'} →</a>
         </article>
